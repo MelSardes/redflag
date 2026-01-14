@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: 'postgres:17-alpine'
+    environment:
+      - 'POSTGRES_DB=redflagdb'
+      - 'POSTGRES_PASSWORD=redflagsecret'
+      - 'POSTGRES_USER=redflaguser'
+    ports:
+      - '5432'

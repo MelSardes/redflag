@@ -1,0 +1,41 @@
+version: '3.8'
+services:
+
+  postgres:
+    image: 'postgres:17-alpine'
+    environment:
+      POSTGRES_DB: redflagdb
+      POSTGRES_USER: redflaguser
+      POSTGRES_PASSWORD: redflagsecret
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/redflagdb
+      - SPRING_DATASOURCE_USERNAME=redflaguser
+      - SPRING_DATASOURCE_PASSWORD=redflagsecret
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend/Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data: {}

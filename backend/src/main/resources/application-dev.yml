@@ -1,0 +1,8 @@
+spring:
+  docker:
+    compose:
+      file: dev.docker-compose.yaml
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/redflagdb
+    username: redflaguser
+    password: redflagsecret

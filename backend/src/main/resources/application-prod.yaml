@@ -1,8 +1,7 @@
 spring:
   docker:
     compose:
-      file: docker-compose.yaml
-
+      file: docker/docker-compose.yaml
   r2dbc:
     url: ${{SPRING_DATASOURCE_URL}}
     username: ${{SPRING_DATASOURCE_USERNAME}}

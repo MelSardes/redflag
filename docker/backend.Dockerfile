@@ -1,4 +1,4 @@
-# Multi-stage Dockerfile for backend (build with Gradle, run with a slim JRE)
+# Multi-stage frontend.backend.Dockerfile for backend (build with Gradle, run with a slim JRE)
 FROM gradle:9-jdk25 AS builder
 WORKDIR /home/gradle/project
 # Copy the backend sources

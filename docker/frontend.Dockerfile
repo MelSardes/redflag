@@ -1,4 +1,4 @@
-# Multi-stage Dockerfile for frontend (build with Node, serve with nginx)
+# Multi-stage frontend.backend.Dockerfile for frontend (build with Node, serve with nginx)
 FROM node:24-alpine AS builder
 WORKDIR /app
 # Copy frontend sources

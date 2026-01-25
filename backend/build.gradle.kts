@@ -21,7 +21,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.melsardes.libraries:structus-kotlin:0.1.1")
+//    implementation("com.melsardes.libraries:structus-kotlin:0.1.1")
 
     implementation("org.springframework.boot:spring-boot-starter-data-r2dbc")
     implementation("org.springframework.boot:spring-boot-starter-flyway")

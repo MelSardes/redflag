@@ -15,6 +15,9 @@ fun main(args: Array<String>) {
 @RestController
 class TestController {
 
-    @GetMapping
-    fun getTest() = "Hello Sardes"
+    @GetMapping("/health")
+    fun health() = "Hello RedFlag"
+
+    @GetMapping("/secure/ping")
+    fun ping() = "RedFlag is Responding"
 }

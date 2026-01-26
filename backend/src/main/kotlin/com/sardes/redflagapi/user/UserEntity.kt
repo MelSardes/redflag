@@ -1,5 +1,6 @@
 package com.sardes.redflagapi.user
 
+import com.fasterxml.jackson.annotation.JsonIgnore
 import org.springframework.data.annotation.Id
 import org.springframework.data.relational.core.mapping.Table
 import java.time.Instant
@@ -16,6 +17,7 @@ data class UserEntity(
     /** Login identifier; must be unique. */
     val email: String,
     /** Secure hash of the user's password. */
+    @JsonIgnore
     val passwordHash: String,
     /** Logical account status toggle. */
     val enabled: Boolean = true,

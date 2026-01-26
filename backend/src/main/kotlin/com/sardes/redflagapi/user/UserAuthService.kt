@@ -343,24 +343,7 @@ class UserAuthService(
         require(encodedPassword != null)
 
         /*
-         * Step 3: Create Spring Security User Object
-         *
-         * This uses Spring Security's User builder for convenience
-         * Note: This is NOT the entity we save to database!
-         * - Spring Security User is an in-memory representation
-         * - We extract validated fields to create our UserEntity
-         *
-         * LEARNING NOTE: This step is actually redundant in this code
-         * We could skip it and directly create UserEntity
-         * Kept here for demonstration of Spring Security User class
-         */
-        val user = User
-            .withUsername(userData.email)  // Spring Security calls it "username"
-            .password(encodedPassword)      // Already hashed
-            .build()
-
-        /*
-         * Step 4: Create Our Custom UserEntity
+         * Step 3: Create Our Custom UserEntity
          *
          * Map the validated data to our domain entity
          * This is what gets saved to the database
@@ -370,8 +353,7 @@ class UserAuthService(
             // Generate unique ID (UUID v4)
             id = UUID.randomUUID(),
 
-            // Email serves as username in this application
-            email = user.username,  // Or directly: userData.email
+            email = userData.email,
 
             // Store the BCrypt hash (NEVER the plaintext password!)
             passwordHash = encodedPassword,
@@ -379,7 +361,7 @@ class UserAuthService(
             // Audit timestamps
             createdAt = now,
             updatedAt = now,
-            deletedAt = null,  // Soft delete support (not yet implemented)
+            deletedAt = null,
 
             // Account is immediately active
             // TODO: Set to false and implement email verification
